@@ -1,0 +1,65 @@
+name: Roc AI – web + Android
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: roc-ai
+  cancel-in-progress: false
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Android SDK
+        working-directory: android
+        run: echo "sdk.dir=$ANDROID_HOME" > local.properties
+      - name: Keep the same signing key between builds
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: roc-signing-key-v1
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Build APK
+        working-directory: android
+        run: |
+          set -o pipefail
+          gradle --no-daemon assembleRelease 2>&1 | tee build.log
+      - name: Publish Roc-AI.apk
+        run: mkdir -p out && cp android/app/build/outputs/apk/release/app-release.apk out/Roc-AI.apk
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: roc-build${{ github.run_number }}
+          name: Roc AI (build ${{ github.run_number }})
+          files: out/Roc-AI.apk
+          body: "🎬 Roc AI për Android"

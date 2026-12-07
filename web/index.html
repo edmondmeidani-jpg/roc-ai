@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="sq">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07060f">
+  <title>Roc AI – Video Studio</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="roc.css?v=1">
+</head>
+<body>
+  <div id="app">
+    <header class="top">
+      <div class="brand"><img src="icon.svg" alt=""><b>Roc</b><span>AI</span></div>
+      <button class="credits" id="credBtn"><i>◆</i><span id="cred">–</span></button>
+    </header>
+    <main id="view"></main>
+    <nav class="tabs" id="tabs">
+      <button data-go="create" class="on"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.3L20 9.2l-4.3 3.9 1.2 5.9L12 16.1 7.1 19l1.2-5.9L4 9.2l5.8-.9z"/></svg><span data-t="tCreate">Krijo</span></button>
+      <button data-go="videos"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><span data-t="tVideos">Videot e mia</span></button>
+      <button data-go="credits"><svg viewBox="0 0 24 24"><path d="M12 3 20 8v8l-8 5-8-5V8z"/><path d="M12 8v8M8 10.5l4 2.5 4-2.5"/></svg><span data-t="tCredits">Kredite</span></button>
+    </nav>
+    <div id="toast" hidden></div>
+  </div>
+  <script type="module" src="roc.js?v=1"></script>
+</body>
+</html>
